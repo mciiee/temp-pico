@@ -1,0 +1,6 @@
+[submodule "lib/pico_lib_onewire"]
+	path = lib/pico_lib_onewire
+	url = https://github.com/mjcross/pico_lib_onewire.git
+[submodule "lib/pico_lib_ds18b20"]
+	path = lib/pico_lib_ds18b20
+	url = https://github.com/mjcross/pico_lib_ds18b20.git

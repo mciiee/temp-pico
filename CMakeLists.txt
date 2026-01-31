@@ -11,17 +11,25 @@ set(CMAKE_C_STANDARD 23)
 pico_sdk_init()
 
 # rest of your project
-add_executable(entrypoint
+add_executable(tempsend
     src/main.c
 )
 
 # Add pico_stdlib library which aggregates commonly used features
-target_link_libraries(entrypoint pico_stdlib)
+target_link_libraries(tempsend pico_stdlib)
 if (PICO_CYW43_SUPPORTED)
-    target_link_libraries(entrypoint pico_cyw43_arch_none)
+    target_link_libraries(tempsend pico_cyw43_arch_none)
 endif()
-pico_enable_stdio_usb(entrypoint 1)
-pico_enable_stdio_uart(entrypoint 0)
+
+add_subdirectory(lib/pico_lib_onewire)
+add_subdirectory(lib/pico_lib_ds18b20)
+target_link_libraries(tempsend
+    pico_lib_onewire
+    pico_lib_ds18b20
+)
+
+pico_enable_stdio_usb(tempsend 1)
+pico_enable_stdio_uart(tempsend 0)
 
 # create map/bin/hex/uf2 file in addition to ELF.
-pico_add_extra_outputs(entrypoint)
+pico_add_extra_outputs(tempsend)
